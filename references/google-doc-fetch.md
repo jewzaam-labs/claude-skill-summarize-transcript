@@ -5,7 +5,7 @@ When `$0` is a Google Docs URL, perform this conversion before proceeding to the
 
 ## 1. Extract Document ID
 
-Parse the URL to extract the document ID — the string between `/d/` and the next `/` or end of path. Ignore any `?tab=` or other query parameters.
+Parse the URL to extract the document ID — the string between `/d/` and the next `/` or end of path. Ignore any `?tab=` or other query parameters. The URL must be `https://docs.google.com/document/d/<ID>...` with the host exactly `docs.google.com`, and the ID must match `^[A-Za-z0-9_-]+$`. Otherwise stop and report an invalid Google Docs URL; never put an unvalidated value into the shell command below.
 
 Example: `https://docs.google.com/document/d/1vFEl8EjvJhEjt-YAMfJBx2mfXiF4n54FOLtJ0C7fuVk/edit?tab=t.g3njhwyfs80l`
 → Document ID: `1vFEl8EjvJhEjt-YAMfJBx2mfXiF4n54FOLtJ0C7fuVk`
